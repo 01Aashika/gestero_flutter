@@ -1,0 +1,69 @@
+name: handsign_app
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  video_player: ^2.8.5
+  webview_flutter: ^4.7.0
+  camera: ^0.10.6
+  flutter_tts: ^3.7.0
+  cupertino_icons: ^1.0.8
+  confetti: ^0.8.0
+  url_launcher: ^6.3.0
+  flutter_native_splash: ^2.4.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.13.1   # ⭐ ADDED
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/hand_landmarker.task
+    - assets/logo/handsign_logo.jpg
+    - assets/trainer/girl_trainer.png
+    - assets/bg/signup_bg.png
+    - assets/logo/gestrox_cat.png
+    
+    # Alphabet images
+    - assets/alphabets/
+
+    # Emotion images
+    - assets/emotions/
+
+    # Videos
+    - assets/videos/
+
+
+# =============================
+# ⭐ Splash Screen Configuration
+# =============================
+flutter_native_splash:
+  color: "#FDECF5"
+  image: assets/logo/gestrox_logo.png
+  android: true
+  ios: true
+  web: false
+  android_gravity: center
+
+
+# =============================
+# ⭐ App Icon Configuration
+# =============================
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/Icon-512.jpg"
+  adaptive_icon_background: "#FDECF5"
+  adaptive_icon_foreground: "assets/icons/Icon-192.jpg"
