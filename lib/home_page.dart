@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
-import 'live_detector_page.dart';
-import 'profile_page.dart';
+
 import 'alphabet_page.dart';
 import 'handsign_page.dart';
 import 'emotion_page.dart';
+import 'live_detector_page.dart';
+import 'profile_page.dart';
+import 'asl_quiz_page.dart';
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
   State<HomePage> createState() => _HomePageState();
 }
@@ -14,38 +18,46 @@ class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
 
   final List<Widget> _pages = [
-    HomeView(),
+    const HomeView(),
     LiveDetectorPage(),
     ProfilePage(),
   ];
 
-  void _onItemTapped(int index) {
-    setState(() => _selectedIndex = index);
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9EAF3),
+      backgroundColor: const Color(0xFFFDECF5),
       body: _pages[_selectedIndex],
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
+        onTap: (i) => setState(() => _selectedIndex = i),
         selectedItemColor: Colors.pink.shade700,
         unselectedItemColor: Colors.grey,
-        elevation: 10,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.camera_alt_rounded), label: "Detect"),
-          BottomNavigationBarItem(icon: Icon(Icons.person_rounded), label: "Profile"),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_rounded),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.camera_alt_rounded),
+            label: "Detect",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_rounded),
+            label: "Profile",
+          ),
         ],
       ),
     );
   }
 }
 
+/* ================= HOME VIEW ================= */
+
 class HomeView extends StatelessWidget {
+  const HomeView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -55,6 +67,7 @@ class HomeView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
+            /// 👋 HEADER
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -76,25 +89,25 @@ class HomeView extends StatelessWidget {
                     ),
                   ],
                 ),
-
-                CircleAvatar(
-                  radius: 32,
-                  backgroundColor: Colors.pink.shade200,
-                  child: CircleAvatar(
-                    radius: 28,
-                    backgroundImage: AssetImage("assets/cat/cat_dp.png"),
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: Colors.purple.shade100,
+                    shape: BoxShape.circle,
                   ),
-                ),
+                )
               ],
             ),
 
             const SizedBox(height: 20),
 
+            /// 🔍 SEARCH BAR
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(25),
+                borderRadius: BorderRadius.circular(30),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.08),
@@ -105,7 +118,7 @@ class HomeView extends StatelessWidget {
               child: const TextField(
                 decoration: InputDecoration(
                   icon: Icon(Icons.search),
-                  hintText: "Search gestures…",
+                  hintText: "Search gestures...",
                   border: InputBorder.none,
                 ),
               ),
@@ -113,10 +126,11 @@ class HomeView extends StatelessWidget {
 
             const SizedBox(height: 25),
 
+            /// 🎥 START GESTURE DETECTION
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.pink.shade200.withOpacity(0.5),
+                color: Colors.pink.shade200.withOpacity(0.7),
                 borderRadius: BorderRadius.circular(25),
               ),
               child: Row(
@@ -133,66 +147,98 @@ class HomeView extends StatelessWidget {
                           color: Colors.pink.shade900,
                         ),
                       ),
-                      const SizedBox(height: 10),
-
+                      const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => LiveDetectorPage()),
+                            MaterialPageRoute(
+                              builder: (_) => LiveDetectorPage(),
+                            ),
                           );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.pink.shade700,
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(20),
                           ),
                         ),
-                        child: const Text(
-                          "Get Started",
-                          style: TextStyle(color: Colors.white),
-                        ),
+                        child: const Text("Get Started"),
                       ),
                     ],
                   ),
-
-                  Image.asset("assets/logo/handsign_logo.jpg", height: 85),
+                  Image.asset(
+                    "assets/logo/handsign_logo.jpg",
+                    height: 80,
+                  ),
                 ],
               ),
             ),
 
             const SizedBox(height: 30),
 
+            /// ⭐ FOR YOU
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   "For You",
                   style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.pink.shade700),
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.pink.shade700,
+                  ),
                 ),
                 Text(
                   "See all",
                   style: TextStyle(
-                      color: Colors.pink.shade700,
-                      fontWeight: FontWeight.bold),
+                    color: Colors.pink.shade700,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
 
             const SizedBox(height: 20),
 
-            Wrap(
-              spacing: 15,
-              runSpacing: 15,
+            /// 🟩🟥🟦🟧🟪 5 FEATURE BOXES
+            GridView.count(
+              crossAxisCount: 2,
+              crossAxisSpacing: 15,
+              mainAxisSpacing: 15,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
               children: [
-                _categoryBox(context, "Learn A–Z Signs", Colors.green, AlphabetPage()),
-                _categoryBox(context, "Practice Gestures", Colors.pink, HandsignPage()),
-                _categoryBox(context, "Facial Expressions", Colors.blue, EmotionPage()),
-                _categoryBox(context, "Emotion Detection", Colors.orange, LiveDetectorPage()),
+                _featureBox(
+                  context,
+                  "Learn A–Z\nSigns",
+                  const Color(0xFF7BC47F),
+                  AlphabetPage(),
+                ),
+                _featureBox(
+                  context,
+                  "Practice\nGestures",
+                  const Color(0xFFF06292),
+                  ASLQuizPage(), // ✅ FIXED
+                ),
+                _featureBox(
+                  context,
+                  "Facial\nExpressions",
+                  const Color(0xFF64B5F6),
+                  EmotionPage(),
+                ),
+                _featureBox(
+                  context,
+                  "Emotion\nDetection",
+                  const Color(0xFFFFB74D),
+                  LiveDetectorPage(),
+                ),
+                _featureBox(
+                  context,
+                  "Handsign\nConverter",
+                  const Color(0xFFBA68C8),
+                  HandsignPage(), // ✅ FIXED
+                ),
               ],
             ),
           ],
@@ -200,28 +246,39 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-}
 
-Widget _categoryBox(BuildContext context, String title, Color color, Widget page) {
-  return InkWell(
-    onTap: () {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => page));
-    },
-    child: Container(
-      width: 150,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.7),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 16,
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
+  /// 🔲 FEATURE BOX WIDGET
+  Widget _featureBox(
+    BuildContext context,
+    String title,
+    Color color,
+    Widget page,
+  ) {
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => page),
+        );
+      },
+      child: Container(
+        height: 110,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Center(
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 18,
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

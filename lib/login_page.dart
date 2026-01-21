@@ -1,15 +1,47 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  // 🔑 Controllers
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  bool isLoading = false;
+
+  // 🔥 Firebase Login Function
+  Future<void> loginUser() async {
+    try {
+      setState(() => isLoading = true);
+
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
+      );
+
+      // ✅ Success → Home Page
+      Navigator.pushReplacementNamed(context, '/home');
+    } on FirebaseAuthException catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? "Login failed")),
+      );
+    } finally {
+      setState(() => isLoading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
-
-          /// 🌸 BACKGROUND COLOR
+          /// 🌸 BACKGROUND
           Container(
             width: double.infinity,
             height: double.infinity,
@@ -51,10 +83,9 @@ class LoginPage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 28),
                 child: Column(
                   children: [
-
                     const SizedBox(height: 30),
 
-                    /// 🐱 CAT IMAGE (NO BORDER)
+                    /// 🐱 IMAGE
                     ClipOval(
                       child: Image.asset(
                         "assets/logo/gestrox_cat.png",
@@ -66,19 +97,20 @@ class LoginPage extends StatelessWidget {
 
                     const SizedBox(height: 15),
 
-                    /// 🔥 DARKER GESTROA TEXT
+                    /// APP NAME
                     Text(
                       "GESTROA",
                       style: TextStyle(
                         fontSize: 46,
                         fontWeight: FontWeight.w900,
-                        color: Colors.pink.shade900, 
+                        color: Colors.pink.shade900,
                         letterSpacing: 3,
                         shadows: [
                           Shadow(
                             offset: const Offset(3, 3),
                             blurRadius: 2,
-                            color: Colors.pink.shade700.withValues(alpha: 0.6),
+                            color:
+                                Colors.pink.shade700.withOpacity(0.6),
                           ),
                         ],
                       ),
@@ -86,7 +118,7 @@ class LoginPage extends StatelessWidget {
 
                     const SizedBox(height: 20),
 
-                    /// WHITE LOGIN CARD
+                    /// LOGIN CARD
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 20,
@@ -97,7 +129,7 @@ class LoginPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(25),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.1),
+                            color: Colors.black.withOpacity(0.1),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -105,9 +137,10 @@ class LoginPage extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-
-                          /// EMAIL FIELD
+                          /// EMAIL
                           TextField(
+                            controller: emailController,
+                            keyboardType: TextInputType.emailAddress,
                             decoration: InputDecoration(
                               labelText: "Email",
                               prefixIcon: Icon(
@@ -125,8 +158,9 @@ class LoginPage extends StatelessWidget {
 
                           const SizedBox(height: 18),
 
-                          /// PASSWORD FIELD
+                          /// PASSWORD
                           TextField(
+                            controller: passwordController,
                             obscureText: true,
                             decoration: InputDecoration(
                               labelText: "Password",
@@ -158,25 +192,28 @@ class LoginPage extends StatelessWidget {
                               borderRadius: BorderRadius.circular(30),
                             ),
                             child: ElevatedButton(
-                              onPressed: () {
-                                Navigator.pushNamed(context, '/home');
-                              },
+                              onPressed: isLoading ? null : loginUser,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.transparent,
                                 shadowColor: Colors.transparent,
-                                padding: const EdgeInsets.symmetric(vertical: 14),
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 14),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(30),
                                 ),
                               ),
-                              child: const Text(
-                                "LOG IN",
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
+                              child: isLoading
+                                  ? const CircularProgressIndicator(
+                                      color: Colors.white,
+                                    )
+                                  : const Text(
+                                      "LOG IN",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                             ),
                           ),
 
@@ -199,7 +236,7 @@ class LoginPage extends StatelessWidget {
                 ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

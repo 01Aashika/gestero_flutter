@@ -1,15 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
-class SignUpPage extends StatelessWidget {
+class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
+
+  @override
+  State<SignUpPage> createState() => _SignUpPageState();
+}
+
+class _SignUpPageState extends State<SignUpPage> {
+  // 🔑 Controllers
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  bool isLoading = false;
+
+  // 🔥 Firebase Sign Up Function
+  Future<void> signUpUser() async {
+    try {
+      setState(() => isLoading = true);
+
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
+      );
+
+      // ✅ Success → Go to Home
+      Navigator.pushReplacementNamed(context, '/home');
+    } on FirebaseAuthException catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? "Signup failed")),
+      );
+    } finally {
+      setState(() => isLoading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
-
-          /// 🌈 FULL BACKGROUND IMAGE (No Opacity)
+          /// 🌈 BACKGROUND IMAGE
           Container(
             width: double.infinity,
             height: double.infinity,
@@ -21,15 +54,13 @@ class SignUpPage extends StatelessWidget {
             ),
           ),
 
-          /// SIGN UP CONTENT ON TOP
+          /// SIGN UP CONTENT
           Center(
             child: SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 26),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-
                     const SizedBox(height: 70),
 
                     /// TITLE
@@ -74,6 +105,7 @@ class SignUpPage extends StatelessWidget {
                         children: [
                           /// NAME
                           TextField(
+                            controller: nameController,
                             decoration: InputDecoration(
                               labelText: "Full Name",
                               prefixIcon: const Icon(Icons.person),
@@ -87,6 +119,8 @@ class SignUpPage extends StatelessWidget {
 
                           /// EMAIL
                           TextField(
+                            controller: emailController,
+                            keyboardType: TextInputType.emailAddress,
                             decoration: InputDecoration(
                               labelText: "Email",
                               prefixIcon: const Icon(Icons.email),
@@ -100,6 +134,7 @@ class SignUpPage extends StatelessWidget {
 
                           /// PASSWORD
                           TextField(
+                            controller: passwordController,
                             obscureText: true,
                             decoration: InputDecoration(
                               labelText: "Password",
@@ -125,28 +160,28 @@ class SignUpPage extends StatelessWidget {
                               borderRadius: BorderRadius.circular(30),
                             ),
                             child: ElevatedButton(
-                              onPressed: () {
-                                /// 🔥 AFTER SIGN UP → GO TO HOME PAGE
-                                Navigator.pushNamed(context, '/home');
-                              },
+                              onPressed: isLoading ? null : signUpUser,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.transparent,
                                 shadowColor: Colors.transparent,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 14,
-                                ),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 14),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(30),
                                 ),
                               ),
-                              child: const Text(
-                                "SIGN UP",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
+                              child: isLoading
+                                  ? const CircularProgressIndicator(
+                                      color: Colors.white,
+                                    )
+                                  : const Text(
+                                      "SIGN UP",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                             ),
                           ),
                         ],
@@ -155,7 +190,7 @@ class SignUpPage extends StatelessWidget {
 
                     const SizedBox(height: 22),
 
-                    /// Already have account?
+                    /// LOGIN LINK
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

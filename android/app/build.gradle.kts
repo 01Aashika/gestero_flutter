@@ -2,7 +2,11 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("dev.flutter.flutter-gradle-plugin")
+
+    // 🔥 Firebase plugin
+    id("com.google.gms.google-services")
 }
+
 
 android {
     namespace = "com.example.handsign_app"
@@ -44,6 +48,16 @@ flutter {
 
 dependencies {
 
+    // 🔥 Firebase BOM
+    implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
+
+    // 🔥 Firebase Analytics (base)
+    implementation("com.google.firebase:firebase-analytics")
+
+    // (Optional – later use pannalaam)
+    // implementation("com.google.firebase:firebase-auth")
+    // implementation("com.google.firebase:firebase-firestore")
+
     // CameraX
     implementation("androidx.camera:camera-camera2:1.3.0")
     implementation("androidx.camera:camera-lifecycle:1.3.0")
@@ -56,3 +70,4 @@ dependencies {
     implementation("org.tensorflow:tensorflow-lite:2.11.0")
     implementation("org.tensorflow:tensorflow-lite-support:0.4.3")
 }
+

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'alphabet_training_page.dart';   // ⭐ Import training page
+import 'alphabet_training_page.dart';
 
 class AlphabetPage extends StatelessWidget {
-  AlphabetPage({super.key});
+  AlphabetPage({Key? key}) : super(key: key);
 
   final FlutterTts tts = FlutterTts();
 
@@ -15,33 +15,35 @@ class AlphabetPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF9EAF3),
       appBar: AppBar(
         title: const Text("Learn Alphabets A–Z"),
         backgroundColor: Colors.deepPurple,
       ),
+
       body: GridView.builder(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2, 
-          crossAxisSpacing: 20,
-          mainAxisSpacing: 20,
+          crossAxisCount: 2,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
           childAspectRatio: 0.85,
         ),
         itemCount: letters.length,
         itemBuilder: (context, index) {
           final letter = letters[index];
-          return alphabetCard(context, letter);  // ⭐ Pass context
+          return _alphabetCard(context, letter);
         },
       ),
     );
   }
 
-  Widget alphabetCard(BuildContext context, String letter) {
-    return GestureDetector(
-      onTap: () {
-        tts.speak(letter);
+  Widget _alphabetCard(BuildContext context, String letter) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: () async {
+        await tts.speak(letter);
 
-        // ⭐ Navigate to training page
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -51,7 +53,7 @@ class AlphabetPage extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.deepPurple.shade100,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(20),
           boxShadow: const [
             BoxShadow(
@@ -59,21 +61,21 @@ class AlphabetPage extends StatelessWidget {
               blurRadius: 6,
               offset: Offset(2, 4),
             )
-          ]
+          ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(10),
                 child: Image.asset(
                   "assets/alphabets/$letter.png",
                   fit: BoxFit.contain,
                 ),
               ),
             ),
-            const SizedBox(height: 5),
+            const SizedBox(height: 8),
             Text(
               letter,
               style: const TextStyle(
@@ -82,7 +84,7 @@ class AlphabetPage extends StatelessWidget {
                 color: Colors.deepPurple,
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
           ],
         ),
       ),

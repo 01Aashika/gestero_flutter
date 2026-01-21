@@ -2,7 +2,9 @@
 
     <!-- CAMERA PERMISSION (VERY IMPORTANT) -->
     <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
 
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="handsign_app"
         android:name="${applicationName}"

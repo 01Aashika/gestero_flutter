@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "895330982194",
+    "project_id": "gestora-d1d16",
+    "storage_bucket": "gestora-d1d16.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:895330982194:android:5dd288d1daf9328ef11f2b",
+        "android_client_info": {
+          "package_name": "com.example.handsign_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDIh1y5fjM4ajDdXXWb_L6nDtxAMwmoVvk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
